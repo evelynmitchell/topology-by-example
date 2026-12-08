@@ -19,21 +19,26 @@ proof checking; the index never supplies canonical premises.
 From the repository root:
 
 ```sh
-mkdir -p work
+mkdir -p work/study-update
+uv run python -c 'import json; m = json.load(open("content/certificates/connectedness-separation-covering/manifest.json")); print("\n".join(w["recipe"] for w in m["witnesses"]))' \
+  > work/study-update/certificate-recipes.txt
 uv run tools/study_update.py \
   --spec notes/connectedness-separation-study/study.yaml \
-  --inventory work/unified-execution/batch5/study-inventory.json \
+  --recipes-file work/study-update/certificate-recipes.txt \
   --output-dir work/study-update/current \
   --module-prefix TopologyByExample.Slices.ConnectednessSeparationCovering \
-  --verify --progress > work/study-update-result.json
+  --verify --progress > work/study-update/result.json
 ```
 
-The historical inventory is optional seed material: omit `--inventory` if it is
-unavailable. Its saved candidate list and source claims cannot exclude current
-canonical candidates. Every accepted seed is replayed against current facts.
-The spec's `witness_file` is always included, resolved relative to the spec;
-`--recipes-file FILE` adds another recipe file. Keep inputs outside the managed
-output directory.
+The first command seeds the run with the canonical certificate's selected
+recipes, one per line. The spec's `witness_file` is always included, resolved
+relative to the spec; `--recipes-file FILE` adds another recipe file. A historical
+inventory can also be passed with `--inventory FILE` as optional seed material;
+its saved candidate list and source claims cannot exclude current canonical
+candidates. Every accepted seed is replayed against current facts. Where a row has
+several replayed recipes, the run selects its own representative, which can differ
+from the canonical manifest's. Keep inputs outside the managed output directory.
+A full verified run of this study took about six minutes on a warm Lean cache.
 
 The default performs **no new search expansion**. It still loads and replays
 inputs on the first run, derives the canonical candidate set, renders shared
@@ -117,6 +122,11 @@ artifacts are regenerated; a corrupt run manifest fails explicitly. Changing the
 study identity, property order or module prefix requires a new output directory.
 Do not edit generated artifacts or share this managed search file with another
 running search command.
+
+A carrier outside `Type` (an ordinal subtype, for example) realises its row
+through a homeomorphic copy in `Type`, using each property's checked
+homeomorphism-invariance theorem; the bundle manifest records this with
+`small_copies: true`. Manifests without the key regenerate without that fallback.
 
 The bundle manifest's `import_plan` records ordered import kinds and names plus
 the exact non-import source digest for each module. `study_update` manages it

@@ -79,7 +79,7 @@ coverage that motivated the work.
 
 ```sh
 uv run python tools/study_opportunities.py \
-  --run-dir work/study-update \
+  --run-dir work/study-update/current \
   --conditional-run work/study-conditional \
   --output work/study-opportunities.json
 ```
