@@ -34,15 +34,16 @@ NAMESPACE = 'ConstructionWitnessCertificate'
 TRANSFER_INSTANCE_IMPORT = 'Mathlib.Topology.Homeomorph.TransferInstance'
 
 
-def small_copy_fact(invariant, bit, name):
-    """Transport the signed fact ``name`` about a carrier to ``smallEquiv``'s domain.
+def small_copy_fact(invariant, holds, proof):
+    """Transport the signed fact ``proof`` about a carrier to ``smallEquiv``'s domain.
 
-    ``invariant`` is a property's checked homeomorphism-invariance theorem.
+    ``invariant`` is a property's checked homeomorphism-invariance theorem;
+    ``holds`` says whether ``proof`` proves the property or its negation.
     """
     iff = f'({invariant} smallEquiv.homeomorph)'
-    if not bit:
+    if not holds:
         iff = f'(not_congr {iff})'
-    return f'{iff}.mpr {name}'
+    return f'{iff}.mpr {proof}'
 
 
 def small_copy_existence(typ, direct, small_proof):
