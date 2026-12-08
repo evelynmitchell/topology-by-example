@@ -29,8 +29,9 @@ from .sparse_studies import register_recipe, recipe_type
 NAMESPACE = 'ConstructionWitnessCertificate'
 
 
-# Imported wherever generated proofs use `Equiv.topologicalSpace` and `Equiv.homeomorph`.
-SMALL_COPY_IMPORT = 'Mathlib.Topology.Homeomorph.TransferInstance'
+# Provides `Equiv.topologicalSpace` and `Equiv.homeomorph`, which the small-copy
+# fallback (`small_copy_existence`) uses to make `smallEquiv` a homeomorphism.
+TRANSFER_INSTANCE_IMPORT = 'Mathlib.Topology.Homeomorph.TransferInstance'
 
 
 def small_copy_fact(invariant, bit, name):
@@ -51,7 +52,7 @@ def small_copy_existence(typ, direct, small_proof):
     the existential in ``Type``: try the ``direct`` anonymous-constructor term, and
     otherwise use the homeomorphic copy ``Shrink.{0} typ``, whose remaining
     components ``small_proof`` builds from :func:`small_copy_fact`. This needs no
-    universe axiom. Callers import :data:`SMALL_COPY_IMPORT`.
+    universe axiom. Callers import :data:`TRANSFER_INSTANCE_IMPORT`.
     """
     return [
         '  first', f'  | exact {direct}',

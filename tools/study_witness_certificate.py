@@ -32,7 +32,7 @@ from topology_by_example.content_lean import (
 )
 from topology_by_example.conditional_lean import render_logic_pool, render_rules
 from topology_by_example.construction_lean import (
-    SMALL_COPY_IMPORT, SharedProof, small_copy_existence, small_copy_fact, term_mode_declaration,
+    TRANSFER_INSTANCE_IMPORT, SharedProof, small_copy_existence, small_copy_fact, term_mode_declaration,
 )
 from topology_by_example.recipe_validation import validate_unconditional_recipe
 
@@ -371,7 +371,7 @@ def render_parts(content, inventory, *, include_rows=False, ambient=(), small_co
             bodies += lines
             uses_small_copy |= transported
         witnesses.append(dict(pattern=pattern, recipe=recipe))
-    modules = [*_REQUIRED_IMPORTS, *([SMALL_COPY_IMPORT] if uses_small_copy else []), *hand_written_modules()]
+    modules = [*_REQUIRED_IMPORTS, *([TRANSFER_INSTANCE_IMPORT] if uses_small_copy else []), *hand_written_modules()]
     header = """/-!
 Generated proofs of the signed study properties for explicit witness spaces.
 
@@ -636,7 +636,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
         ]
         shard_mods = [
             "TopologyByExample.Prelude",
-            *([SMALL_COPY_IMPORT] if uses_small_copy else []),
+            *([TRANSFER_INSTANCE_IMPORT] if uses_small_copy else []),
             "WitnessCore",
             *used_shared_mods,
             *needed_hand_written_modules(shard_body, extra_modules=extra_space_mods),
