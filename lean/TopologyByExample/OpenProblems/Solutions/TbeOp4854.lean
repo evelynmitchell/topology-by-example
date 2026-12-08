@@ -32,7 +32,7 @@ counterexample.
 
 ## Main statements
 
-* `TopologyByExample.GolombSpace.fSpace`: the Golomb space is an F-space.
+* `TopologyByExample.GolombSpace.instFSpace`: the Golomb space is an F-space.
 * `TopologyByExample.GolombSpace.not_extremallyDisconnected`: it is not extremally disconnected.
 * `TopologyByExample.OpenProblems.Solutions.TbeOp4854.disproved`: the negative answer to the
   question.
@@ -56,7 +56,7 @@ theorem continuousMap_apply_eq (f : C(GolombSpace, ℝ)) (x y : GolombSpace) : f
   exact hc.isTotallyDisconnected _ Subset.rfl hp (mem_range_self x) (mem_range_self y)
 
 /-- The Golomb space is an F-space: its cozero sets are empty or the whole space. -/
-instance fSpace : FSpace GolombSpace := by
+instance instFSpace : FSpace GolombSpace := by
   refine ⟨fun f g hfg => ?_⟩
   rcases eq_empty_or_nonempty {x | f x ≠ 0} with hf | ⟨x, hx⟩
   · simp [hf]

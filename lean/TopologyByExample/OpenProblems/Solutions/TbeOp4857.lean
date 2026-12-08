@@ -19,7 +19,8 @@ file shows that normality cannot be dropped, which answers the question
 negative.
 
 The witness is Mysior's space `TopologyByExample.Mysior`, which is regular and T₁ but not
-completely regular, hence not zero-dimensional. Its Cantor–Bendixson rank is `3`:
+completely regular, hence not zero-dimensional. Its third Cantor–Bendixson derived set is empty, so
+it has finite Cantor–Bendixson rank:
 
 * every point `(x, y)` with `y > 0` is isolated, so the first derived set lies in the base line
   together with `infty`;
