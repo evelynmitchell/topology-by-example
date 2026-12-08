@@ -130,7 +130,13 @@ def render_classification(n, m, k, *, ambient=(), content=None):
 
 
 def generate(content, properties, inventory, *, module_prefix="TopologyByExample.Slices.SparseStudy",
-             stable_imports=False, import_plan=None, ambient=()):
+             stable_imports=False, import_plan=None, ambient=(), small_copies=True):
+    """Render the bundle sources and their manifest.
+
+    ``small_copies`` lets each row existential fall back to a small homeomorphic copy
+    of a carrier outside ``Type``; the manifest records it. Bundles generated before
+    this option existed omit the key and regenerate with ``small_copies=False``.
+    """
     ambient = list(ambient)
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*", module_prefix):
         raise ValueError("module_prefix must be a dotted Lean module name")
@@ -146,10 +152,11 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
     # The witness renderer adds recipe nodes only after canonical theory extraction.
     if sharded:
         witness_parts_map, witnesses = render_sharded_witness_parts(
-            content, inventory, shard_count=WITNESS_SHARD_COUNT, ambient=ambient
+            content, inventory, shard_count=WITNESS_SHARD_COUNT, ambient=ambient, small_copies=small_copies
         )
     else:
-        witness_parts, witnesses = render_witness_parts(content, inventory, include_rows=True, ambient=ambient)
+        witness_parts, witnesses = render_witness_parts(content, inventory, include_rows=True, ambient=ambient,
+                                                        small_copies=small_copies)
         witness_parts_map = {"AllWitnessRows.lean": witness_parts}
     if not witnesses:
         raise ValueError("classification bundle requires at least one witnessed row")
@@ -248,6 +255,8 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
     }
     if ambient:
         manifest["ambient"] = ambient
+    if small_copies:
+        manifest["small_copies"] = True
     if stable_imports:
         manifest["import_plan"] = {"format": 1, "modules": plans}
     return sources, manifest
@@ -302,7 +311,8 @@ def proof_interface(manifest):
     required = {"format", "status", "module_prefix", "input_sha256", "properties",
                 "candidate_patterns", "witnesses", "candidate_count", "witness_count",
                 "unresolved_candidate_count", "lean", "declarations", "source_sha256"}
-    if set(manifest) not in (required, required | {"import_plan"}):
+    # The import plan and small-copy option select proof rendering, not the interface.
+    if not required <= set(manifest) <= required | {"import_plan", "small_copies"}:
         raise ValueError("unrecognized certificate manifest fields")
     validate_manifest(manifest, manifest["properties"])
     if manifest["status"] != "generated-unchecked":
@@ -670,12 +680,15 @@ def main():
     ambient = list(spec.get("ambient") or ())
     content = load_content(args.content) if args.content else load_content()
     plan = json.loads(args.import_plan.read_text()) if args.import_plan else None
+    small_copies = True
     if plan is not None and "import_plan" in plan:
+        # A recorded manifest also fixes the existence-proof rendering.
+        small_copies = plan.get("small_copies", False)
         plan = plan["import_plan"]
     sources, manifest = generate(
         content, properties, json.loads(args.inventory.read_text()),
         module_prefix=args.module_prefix, stable_imports=args.stable_imports, import_plan=plan,
-        ambient=ambient,
+        ambient=ambient, small_copies=small_copies,
     )
     if args.manifest_output is not None:
         if args.check or args.verify:

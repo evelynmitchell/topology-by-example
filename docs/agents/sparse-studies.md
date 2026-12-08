@@ -101,7 +101,8 @@ validates its table schema and returns the ordinary generator inventory shape:
 this preserves declaration numbering and exact proof-source bytes.
 
 `sparse_studies.regenerate_bundle(content, manifest, generate=generate)` passes
-that inventory, the recorded module prefix and any explicit import plan to the
+that inventory, the recorded module prefix, any explicit import plan and the
+recorded `small_copies` setting (absent means false) to the
 existing `study_certificate_bundle.generate` function. The generator reconstructs
 all facts from current content. The adapter neither writes files nor compiles
 proofs. Compare the returned sources with all three canonical source files and

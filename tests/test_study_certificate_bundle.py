@@ -275,3 +275,55 @@ def test_bundle_explicit_import_plan_survives_catalogue_growth(monkeypatch):
         import_plan=manifest['import_plan'])
     assert 'public import Unrelated.Conditional' in changed['AllWitnessRows.lean']
     assert next_manifest['source_sha256'] != manifest['source_sha256']
+
+
+@pytest.mark.integration
+def test_row_existence_uses_a_small_copy_of_a_carrier_outside_type(tmp_path):
+    """The plank's ordinal factor puts its carrier in `Type 1`; the existential stays in `Type`."""
+    import os
+    import shutil
+    import subprocess
+
+    from topology_by_example.mathlib_crosswalk import LEAN_DIR
+    from topology_by_example.sparse_studies import regenerate_bundle
+
+    content = load_content()
+    inventory = {"properties": ["t0", "compact"],
+                 "rows": [{"pattern": "10", "verified_witnesses": ["dieudonne-plank-aleph-one"]}]}
+    prefix = "SmallCopyFixture.Study"  # outside the library, so it cannot shadow its modules
+    sources, manifest = module.generate(content, ["t0", "compact"], inventory, module_prefix=prefix)
+    witness = sources["AllWitnessRows.lean"]
+    typ = "TopologyByExample.DieudonnePlankCardinality.AlephOnePlank"
+    assert manifest["small_copies"] is True
+    assert "import Mathlib.Topology.Homeomorph.TransferInstance" in witness
+    assert ("theorem existsRow0 : ∃ X : Type, ∃ t : TopologicalSpace X, "
+            "@studyRow X t = (fun i ↦ (1 : Nat).testBit i.val) := by") in witness
+    assert f"  | exact ⟨({typ}), inferInstance, realises0⟩" in witness
+    assert f"    refine ⟨Shrink.{{0}} ({typ}), inferInstance, ?_⟩" in witness
+    assert "(not_congr (TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph)).mpr" in witness
+    assert module.proof_interface(manifest) == module.proof_interface(
+        {k: v for k, v in manifest.items() if k != "small_copies"})
+    # Bundles recorded without the option regenerate their original bytes.
+    old_sources, old_manifest = module.generate(content, ["t0", "compact"], inventory,
+                                                 module_prefix=prefix, small_copies=False)
+    assert "small_copies" not in old_manifest
+    assert f"  ⟨({typ}), inferInstance, realises0⟩" in old_sources["AllWitnessRows.lean"]
+    assert "smallEquiv" not in old_sources["AllWitnessRows.lean"]
+    assert regenerate_bundle(content, old_manifest, generate=module.generate) == (old_sources, old_manifest)
+    assert regenerate_bundle(content, manifest, generate=module.generate) == (sources, manifest)
+
+    if shutil.which("lake") is None:
+        pytest.skip("the pinned Lean toolchain is unavailable")
+    if not (LEAN_DIR / ".lake/build/lib/lean/TopologyByExample/Spaces/DieudonnePlankCardinality.olean").is_file():
+        pytest.skip("prepare the warm Lean cache before compiling the small-copy fixture")
+    lean_path = subprocess.run(["lake", "env", "printenv", "LEAN_PATH"], cwd=LEAN_DIR,
+                               capture_output=True, text=True, check=True).stdout.strip()
+    path = tmp_path.joinpath(*prefix.split("."), "AllWitnessRows.lean")
+    path.parent.mkdir(parents=True)
+    path.write_text(witness, encoding="utf-8")
+    result = subprocess.run(
+        ["lake", "env", "env", "LEAN_PATH=" + str(tmp_path) + os.pathsep + lean_path, "lean",
+         "--root=" + str(tmp_path), *module.COMPILER_OPTIONS, str(path)],
+        cwd=LEAN_DIR, capture_output=True, text=True, timeout=600, check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr

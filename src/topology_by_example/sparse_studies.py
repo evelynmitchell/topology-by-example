@@ -218,6 +218,8 @@ def validate_manifest(m: dict, properties, ambient=()) -> None:
         raise ValueError("sparse certificate ambient properties are malformed")
     if m_ambient != list(ambient):
         raise ValueError("sparse certificate ambient properties differ from the study")
+    if m.get("small_copies", True) is not True:
+        raise ValueError("sparse certificate small_copies must be true when present")
     n = len(properties)
     def pattern(p):
         return isinstance(p, str) and len(p) == n and not set(p) - {"0", "1"}
@@ -298,7 +300,9 @@ def regenerate_bundle(content, manifest: dict, *, generate):
     inventory = selected_inventory(manifest)
     if "import_plan" in manifest and not isinstance(manifest["import_plan"], dict):
         raise ValueError("sparse certificate import_plan must be a bundle import plan")
-    kwargs = {"module_prefix": manifest["module_prefix"], "import_plan": manifest.get("import_plan")}
+    # Bundles recorded before the small-copy fallback existed regenerate without it.
+    kwargs = {"module_prefix": manifest["module_prefix"], "import_plan": manifest.get("import_plan"),
+              "small_copies": manifest.get("small_copies", False)}
     if manifest.get("ambient"):
         kwargs["ambient"] = manifest["ambient"]
     return generate(content, inventory["properties"], inventory, **kwargs)

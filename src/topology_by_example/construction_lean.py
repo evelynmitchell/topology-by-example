@@ -29,6 +29,39 @@ from .sparse_studies import register_recipe, recipe_type
 NAMESPACE = 'ConstructionWitnessCertificate'
 
 
+# Imported wherever generated proofs use `Equiv.topologicalSpace` and `Equiv.homeomorph`.
+SMALL_COPY_IMPORT = 'Mathlib.Topology.Homeomorph.TransferInstance'
+
+
+def small_copy_fact(invariant, bit, name):
+    """Transport the signed fact ``name`` about a carrier to ``smallEquiv``'s domain.
+
+    ``invariant`` is a property's checked homeomorphism-invariance theorem.
+    """
+    iff = f'({invariant} smallEquiv.homeomorph)'
+    if not bit:
+        iff = f'(not_congr {iff})'
+    return f'{iff}.mpr {name}'
+
+
+def small_copy_existence(typ, direct, small_proof):
+    """Tactic lines proving an existential over ``Type`` for the carrier ``typ``.
+
+    Ordinal subtypes can live in ``Type 1`` while being small in ``Type 0``. Keep
+    the existential in ``Type``: try the ``direct`` anonymous-constructor term, and
+    otherwise use the homeomorphic copy ``Shrink.{0} typ``, whose remaining
+    components ``small_proof`` builds from :func:`small_copy_fact`. This needs no
+    universe axiom. Callers import :data:`SMALL_COPY_IMPORT`.
+    """
+    return [
+        '  first', f'  | exact {direct}',
+        f'  | let smallEquiv := (equivShrink.{{0}} ({typ})).symm',
+        '    let := smallEquiv.topologicalSpace',
+        f'    refine ⟨Shrink.{{0}} ({typ}), inferInstance, ?_⟩',
+        f'    exact {small_proof}',
+    ]
+
+
 def _binders(content, assumptions):
     return ''.join(f' (branchAxiom{i} : {axiom_statement(content, axiom)})'
                    for i, axiom in enumerate(assumptions, 1))
@@ -513,27 +546,15 @@ def render_witnesses(content: Content, witnesses, *, assume=()) -> tuple[str, di
         proof = names[0] if len(names) == 1 else '⟨' + ', '.join(names) + '⟩'
         witness_name, exists_name = f'witness{index}', f'existsWitness{index}'
         abstract = ' ∧ '.join('(' + _lit(view, prop, bit, 'X') + ')' for prop, bit in assignment)
-        existence = [f'  ⟨({typ}), inferInstance, {_application(witness_name, assumptions)}⟩']
-        # Ordinal subtypes can live in Type 1 while being small in Type 0.
-        # Keep the existential in Type: transport to a small homeomorphic copy
-        # using the property's checked invariance theorem, never a universe axiom.
+        direct = f'⟨({typ}), inferInstance, {_application(witness_name, assumptions)}⟩'
+        existence = ['  ' + direct]
         invariants = [view.properties[prop].lean_invariant for prop, _ in assignment]
         if all(invariants):
-            transported = []
-            for invariant, (_, bit), name in zip(invariants, assignment, names):
-                iff = f'({invariant} smallEquiv.homeomorph)'
-                if not bit:
-                    iff = f'(not_congr {iff})'
-                transported.append(f'{iff}.mpr {name}')
+            transported = [small_copy_fact(invariant, bit, name)
+                           for invariant, (_, bit), name in zip(invariants, assignment, names)]
             small_proof = (transported[0] if len(transported) == 1 else
                            '⟨' + ', '.join(transported) + '⟩')
-            existence = [
-                '  first', f'  | exact {existence[0].strip()}',
-                f'  | let smallEquiv := (equivShrink.{{0}} ({typ})).symm',
-                '    let := smallEquiv.topologicalSpace',
-                f'    refine ⟨Shrink.{{0}} ({typ}), inferInstance, ?_⟩',
-                f'    exact {small_proof}',
-            ]
+            existence = small_copy_existence(typ, direct, small_proof)
         bodies += [
             f'-- Query {index}: {recipe}',
             f'theorem {witness_name}{binders} : {conjunction} := {proof}',

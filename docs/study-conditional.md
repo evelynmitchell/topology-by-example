@@ -8,7 +8,7 @@ again for each context.
 ```sh
 uv run python tools/study_conditional.py \
   --spec notes/connectedness-separation-study/study.yaml \
-  --zfc-run work/study-update \
+  --zfc-run work/study-update/current \
   --recipes-file notes/connectedness-separation-study/conditional-witnesses.txt \
   --output-dir work/study-conditional --verify --progress
 ```
