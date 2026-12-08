@@ -242,5 +242,31 @@ until the projection honours the ambient properties.
    perfect normality: two-fact bundles that could give ZFC witnesses for up to
    two of the four scattered CH-only rows, one per recipe.
 
+## Addendum: Lean-verified rerun (8 December 2026)
+
+With Lean installed in the cloud environment, the seeded main-study
+run was repeated with `--verify`. It first failed on one generated witness: the
+run reselects representatives (293 of the 1,448 rows differ from the canonical
+manifest), and for one row it chose `dieudonne-plank-aleph-one`, whose carrier
+lies in `Type 1`, while the study-bundle exporter wrote witnesses directly into
+`∃ X : Type`. The exporter now falls back to a `Shrink.{0}` copy, shared with the
+conditional exporter; canonical bundles regenerate byte-identically.
+
+After the fix:
+
+- the verified run completes with status `lean-verified`: 1,448 / 1,448
+  patterns checked, 19 unresolved in ZFC (352 s wall);
+- the opportunity report on the verified run is unchanged from the ranking
+  above: potential union 4, one-fact union 0, the same four rows and the same
+  bundle and obstruction IDs;
+- the conditional workflow checks all 19 conditional-only rows in Lean (9 under
+  a binary Souslin tree, 10 under CH, all 19 under diamond), leaving no row
+  without a checked resolution, so conditional-priority mode has no tasks: the
+  remaining work is the hypothetical ZFC refinement of the four reachable rows.
+
+`docs/study-update.md` now gives the seeded command, and the three study
+documents use one run directory. `study_opportunities --conditional-run` needs
+`lake` on `PATH`.
+
 This note was written by Claude (Anthropic's AI model) working under the
 direction of David R. MacIver, who reviews it and is responsible for it.
