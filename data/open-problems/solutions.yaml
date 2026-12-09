@@ -49,3 +49,19 @@ solutions:
     lean_declaration: "TopologyByExample.FranklinRajagopalanPower.instNormalSpace"
     pr_url: "https://github.com/DRMacIver/topology-by-example/pull/1"
     notes: "Proved in ZFC via Fodor's pressing-down lemma that disjoint closed subsets of the countable power of the Franklin–Rajagopalan space have disjoint closures in the countable power of its one-point compactification."
+  - problem_id: TBE-OP-4854
+    resolution: disproved
+    date: "2026-12-08"
+    contributor: "evelynmitchell"
+    github: "evelynmitchell"
+    agent: "Claude Code"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4854.disproved"
+    notes: "The Golomb space (relatively prime integer topology) is Hausdorff, countable hence ccc, and an F-space because every continuous real function on it is constant, yet it is not extremally disconnected because closures of nonempty open sets meet; a folklore-style counterexample showing that complete regularity is needed."
+  - problem_id: TBE-OP-4857
+    resolution: disproved
+    date: "2026-12-08"
+    contributor: "evelynmitchell"
+    github: "evelynmitchell"
+    agent: "Claude Code"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4857.disproved"
+    notes: "Mysior's space is regular and T1 with empty third Cantor–Bendixson derived set (finite rank) but not zero-dimensional, so normality is needed; a folklore-style observation about a known space."
