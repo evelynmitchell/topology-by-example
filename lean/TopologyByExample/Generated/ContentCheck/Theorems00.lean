@@ -101,6 +101,7 @@ public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionT0
 public import TopologyByExample.Theorems.DoubleJones
+public import TopologyByExample.Theorems.DoubleJonesSequential
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerCompactProduct
 public import TopologyByExample.Theorems.EngelkingIntegration

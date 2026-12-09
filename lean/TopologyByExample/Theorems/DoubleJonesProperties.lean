@@ -30,6 +30,11 @@ variable {Y : Type*} [TopologicalSpace Y] (d : Data Y)
 /-- The ordinary points whose original coordinates belong to a given subset. -/
 noncomputable def levels (s : Set Y) : Set (Space d) := ⋃ n, d.chart n '' s
 
+/-- No ordinary point lies over the empty set. -/
+@[simp]
+theorem levels_empty : d.levels ∅ = ∅ := by
+  simp [levels]
+
 theorem preimage_levels (n : ℤ) (s : Set Y) : d.chart n ⁻¹' d.levels s = s := by
   ext y
   constructor
