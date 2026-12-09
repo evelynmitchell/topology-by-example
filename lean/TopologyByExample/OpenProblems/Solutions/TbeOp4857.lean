@@ -47,7 +47,7 @@ it has finite Cantor–Bendixson rank:
 Cantor–Bendixson rank, zero-dimensional space, regular space, Mysior's space, counterexample
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-Evelyn Mitchell (evelynmitchell); David R. MacIver reviews it and is responsible for it.
+David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public section
