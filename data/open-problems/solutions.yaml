@@ -65,3 +65,35 @@ solutions:
     agent: "Claude Code"
     lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4857.disproved"
     notes: "Mysior's space is regular and T1 with empty third Cantor–Bendixson derived set (finite rank) but not zero-dimensional, so normality is needed; a folklore-style observation about a known space."
+  - problem_id: TBE-OP-4834
+    resolution: proved
+    date: "2026-12-09"
+    contributor: "evelynmitchell"
+    github: "evelynmitchell"
+    agent: "Claude Code"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4834.proved"
+    notes: "The ω₁ corkscrew, the double Jones construction on the deleted ordinal square [0, ω₁]² minus its corner, glued alternately along its top and right edges, is regular and T1 and countably compact but not completely regular; a folklore-style example."
+  - problem_id: TBE-OP-4869
+    resolution: proved
+    date: "2026-12-09"
+    contributor: "evelynmitchell"
+    github: "evelynmitchell"
+    agent: "Claude Code"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4869.proved"
+    notes: "The ω₁ corkscrew, the double Jones construction on the deleted ordinal square [0, ω₁]² minus its corner, glued alternately along its top and right edges, is regular and T1 and sequentially compact but not completely regular; a folklore-style example."
+  - problem_id: TBE-OP-4831
+    resolution: proved
+    date: "2026-12-09"
+    contributor: "evelynmitchell"
+    github: "evelynmitchell"
+    agent: "Claude Code"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4831.proved"
+    notes: "The omega-one stack, the subspace of the ordinal ω₁·ω+1 omitting the points ω₁·k (k ≥ 1), is completely normal and Hausdorff and countably compact but not weakly locally compact; a folklore-style example."
+  - problem_id: TBE-OP-4833
+    resolution: proved
+    date: "2026-12-09"
+    contributor: "evelynmitchell"
+    github: "evelynmitchell"
+    agent: "Claude Code"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4833.proved"
+    notes: "The omega-one stack, the subspace of the ordinal ω₁·ω+1 omitting the points ω₁·k (k ≥ 1), is completely normal and Hausdorff and sequentially compact but not weakly locally compact; a folklore-style example."

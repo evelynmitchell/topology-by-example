@@ -120,10 +120,6 @@ instance instSeqCompactSpace [SeqCompactSpace Y] : SeqCompactSpace (Space d) := 
   have h := (isSeqCompact_univ (X := Raw Y)).image d.isQuotientMap.continuous.seqContinuous
   rwa [image_univ_of_surjective d.surjective_quotient] at h
 
-/-- No ordinary point lies over the empty set. -/
-theorem levels_empty : d.levels ∅ = ∅ := by
-  simp [levels]
-
 /-- A double Jones space built from a countably compact space is countably compact. -/
 instance instCountablyCompactSpace [CountablyCompactSpace Y] : CountablyCompactSpace (Space d) := by
   refine ⟨?_⟩

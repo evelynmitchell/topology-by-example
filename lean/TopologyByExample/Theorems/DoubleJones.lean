@@ -361,5 +361,22 @@ theorem tendsto_neg (y : ℤ → Y) : Tendsto (fun n ↦ d.chart n (y n)) atBot 
   obtain ⟨N, hN⟩ := (d.isOpen_iff.mp hU).2.1 hx
   exact eventually_atBot.mpr ⟨N, fun n hn ↦ hN n hn _⟩
 
+/-! ### Alternating gluing identities -/
+
+/-- An even pair of levels has identical representatives on the first gluing locus. -/
+theorem chart_add_one_of_even {n : ℤ} (hn : n % 2 = 0) {y : Y} (hy : y ∈ d.H) :
+    d.chart n y = d.chart (n + 1) y := by
+  simp only [chart, slot, hy, ↓reduceIte]
+  congr 1
+  omega
+
+/-- An odd pair of levels has identical representatives on the second gluing locus. -/
+theorem chart_add_one_of_odd {n : ℤ} (hn : n % 2 ≠ 0) {y : Y} (hy : y ∈ d.K) :
+    d.chart n y = d.chart (n + 1) y := by
+  have hH : y ∉ d.H := fun h ↦ disjoint_left.mp d.disjoint h hy
+  simp only [chart, slot, hH, hy, ↓reduceIte]
+  congr 1
+  omega
+
 end Data
 end TopologyByExample.DoubleJones

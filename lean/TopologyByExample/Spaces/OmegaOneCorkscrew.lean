@@ -35,6 +35,8 @@ every continuous map to a metric space takes the same value at the two ends, and
 
 * `TopologyByExample.OmegaOneCorkscrew.ideal_values_eq`: every continuous map to a metric space
   agrees at the two ideal ends.
+* `TopologyByExample.OmegaOneCorkscrew.not_functionallyHausdorffSpace`: the two ends cannot be
+  separated by a continuous real-valued function.
 * `TopologyByExample.OmegaOneCorkscrew.not_completelyRegularSpace`: the space is not completely
   regular.
 
@@ -78,23 +80,6 @@ instance : CountablyCompactSpace Space := inferInstance
 /-- The ω₁-corkscrew is sequentially compact. -/
 instance : SeqCompactSpace Space := inferInstance
 
-/-- An even copy and the next one share their top edges. -/
-theorem chart_left_top_of_even {n : ℤ} (hn : n % 2 = 0) (a : OmegaOne) :
-    gluing.chart n (left a ⊤) = gluing.chart (n + 1) (left a ⊤) := by
-  have hH : left a ⊤ ∈ gluing.H := rfl
-  simp only [Data.chart, Data.slot, hH, ↓reduceIte]
-  congr 1
-  omega
-
-/-- An odd copy and the next one share their right edges. -/
-theorem chart_right_top_of_odd {n : ℤ} (hn : n % 2 ≠ 0) (a : OmegaOne) :
-    gluing.chart n (right ⊤ a) = gluing.chart (n + 1) (right ⊤ a) := by
-  have hH : right ⊤ a ∉ gluing.H := WithTop.coe_ne_top
-  have hK : right ⊤ a ∈ gluing.K := rfl
-  simp only [Data.chart, Data.slot, hH, hK, ↓reduceIte]
-  congr 1
-  omega
-
 /-- Every continuous map from the ω₁-corkscrew to a metric space takes the same value at both
 ends. -/
 theorem ideal_values_eq {M : Type*} [MetricSpace M] {f : Space → M} (hf : Continuous f) :
@@ -110,9 +95,9 @@ theorem ideal_values_eq {M : Type*} [MetricSpace M] {f : Space → M} (hf : Cont
     change F n (diagonal (a n)) = F (n + 1) (diagonal (a (n + 1)))
     by_cases hn : n % 2 = 0
     · rw [← ha n (left b ⊤) h₁ le_top, ← ha (n + 1) (left b ⊤) h₂ le_top]
-      exact congrArg f (chart_left_top_of_even hn b)
+      exact congrArg f (gluing.chart_add_one_of_even hn (show left b ⊤ ∈ gluing.H from rfl))
     · rw [← ha n (right ⊤ b) le_top h₁, ← ha (n + 1) (right ⊤ b) le_top h₂]
-      exact congrArg f (chart_right_top_of_odd hn b)
+      exact congrArg f (gluing.chart_add_one_of_odd hn (show right ⊤ b ∈ gluing.K from rfl))
   have hconst (n : ℤ) : c n = c 0 := by
     induction n using Int.induction_on with
     | zero => rfl
@@ -124,6 +109,12 @@ theorem ideal_values_eq {M : Type*} [MetricSpace M] {f : Space → M} (hf : Cont
   simp only [Function.comp_def, he] at hneg hpos
   exact (tendsto_nhds_unique hneg tendsto_const_nhds).trans
     (tendsto_nhds_unique tendsto_const_nhds hpos)
+
+/-- The two ends of the ω₁-corkscrew cannot be separated by a continuous real-valued function. -/
+theorem not_functionallyHausdorffSpace : ¬FunctionallyHausdorffSpace Space := by
+  intro h
+  obtain ⟨f, hf⟩ := functionallyHausdorffSpace_iff_real.mp h .neg .pos (by intro h; cases h)
+  exact hf (ideal_values_eq f.continuous)
 
 /-- The ω₁-corkscrew is not completely regular: the upper end cannot be separated from the closed
 set consisting of the lower end. -/

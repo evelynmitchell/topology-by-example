@@ -28,21 +28,6 @@ namespace TopologyByExample.DoubleJones.Data
 
 variable {Y : Type*} [TopologicalSpace Y] (d : Data Y)
 
-/-- An even pair of levels has identical representatives on the first gluing locus. -/
-theorem chart_add_one_of_even {n : ℤ} (hn : n % 2 = 0) {y : Y} (hy : y ∈ d.H) :
-    d.chart n y = d.chart (n + 1) y := by
-  simp only [chart, slot, hy, ↓reduceIte]
-  congr 1
-  omega
-
-/-- An odd pair of levels has identical representatives on the second gluing locus. -/
-theorem chart_add_one_of_odd {n : ℤ} (hn : n % 2 ≠ 0) {y : Y} (hy : y ∈ d.K) :
-    d.chart n y = d.chart (n + 1) y := by
-  have hH : y ∉ d.H := fun h ↦ disjoint_left.mp d.disjoint h hy
-  simp only [chart, slot, hH, hy, ↓reduceIte]
-  congr 1
-  omega
-
 /-- Adjacent levels meet when both alternating gluing loci are nonempty. -/
 theorem adjacent_ranges_inter (hH : d.H.Nonempty) (hK : d.K.Nonempty) (n : ℤ) :
     (range (d.chart n) ∩ range (d.chart (Order.succ n))).Nonempty := by

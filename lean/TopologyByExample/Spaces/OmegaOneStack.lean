@@ -89,6 +89,8 @@ theorem pt_le_pt_of_le (n : ℕ) {w v : WithTop OmegaOne} (h : w ≤ v) : pt n w
   · exact (pt_lt_pt.2 (Or.inr ⟨rfl, h⟩)).le
   · exact le_rfl
 
+/-- A point of a level indexed by a countable ordinal is never one of the omitted suprema
+`(m, ω₁)`. -/
 theorem pt_coe_ne_pt_top (n m : ℕ) (α : OmegaOne) : pt n α ≠ pt m ⊤ := fun h ↦ by
   have := congrArg (fun p ↦ (ofLex p).2) (WithTop.coe_injective (α := ℕ ×ₗ WithTop OmegaOne) h)
   simp at this
@@ -145,7 +147,11 @@ theorem isLUB_range_pt (n : ℕ) : IsLUB (range fun α : OmegaOne ↦ pt n α) (
 end OmegaOneStack
 
 /-- Countably many copies of `ω₁` stacked one after another, with a point added at the top: the
-subspace of `OmegaOneStack.Ambient` obtained by removing the suprema `(n, ω₁)` of the levels. -/
+subspace of `OmegaOneStack.Ambient` obtained by removing the suprema `(n, ω₁)` of the levels.
+
+Being an abbreviation for a subtype, it also inherits the subtype's linear order; the order
+topology of that order is not the topology of this space, which is the subspace topology from
+`OmegaOneStack.Ambient`. -/
 abbrev OmegaOneStack : Type := {x : OmegaOneStack.Ambient // ∀ n, x ≠ OmegaOneStack.pt n ⊤}
 
 namespace OmegaOneStack
