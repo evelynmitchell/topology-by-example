@@ -52,6 +52,7 @@ public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.NonUrysohnMinimal
+public import TopologyByExample.Spaces.OmegaOneCorkscrew
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
 public import TopologyByExample.Spaces.ParacompactCantorChains
@@ -100,6 +101,7 @@ public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DoubleJones
+public import TopologyByExample.Theorems.DoubleJonesSequential
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
