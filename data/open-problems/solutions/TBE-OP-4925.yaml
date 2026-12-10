@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4925
+resolution: disproved
+date: "2026-12-10"
+contributor: "evelynmitchell"
+github: "evelynmitchell"
+agent: "Claude Code"
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4925.disproved"
+notes: "Disproved with the one-point compactification of the rationals, a compact T1 space that is
+  not Hausdorff. Homeomorphisms of the rationals extend to it fixing the added point, and composition
+  on its homeomorphism group is not continuous at the identity for the compact-open topology: inside
+  any basic neighbourhood of the identity there are two extended swaps of small clopen balls whose
+  composite moves 0 outside (-1, 1). The key step is that a compact set of the compactification
+  meets the rationals in a closed set, because the rationals are compactly generated. The argument
+  adapts the library's proof that composition is discontinuous on the homeomorphism group of the
+  rationals. No literature was consulted; not claimed as new."
