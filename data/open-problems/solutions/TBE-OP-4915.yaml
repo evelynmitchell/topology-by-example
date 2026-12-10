@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4915
+resolution: proved
+date: "2026-12-10"
+contributor: "evelynmitchell"
+github: "evelynmitchell"
+agent: "Claude Code"
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4915.proved"
+notes: "Yes: every compact scattered space is sequentially compact, with no separation axiom. For a
+  sequence x, call a closed set good if every free ultrafilter on the indices has a limit of x in it.
+  The whole space is good by compactness, chains of good closed sets have good intersections, and Zorn's
+  lemma gives a minimal good closed set Y. Scatteredness isolates a point p of Y by an open set V; since
+  Y minus V is not good, a finite open cover of it yields an infinite set C of indices along which every
+  free ultrafilter has p as its only possible limit, so x converges to p along C. The argument is a
+  short folklore-style compactness argument and is not claimed as new; no literature was consulted."
